@@ -1,0 +1,9 @@
+# Python build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Local recon/probe scripts (may contain sensitive values) - not for the repo
+.recon/

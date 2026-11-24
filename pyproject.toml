@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "routertasks"
+version = "0.1.0"
+description = "CLI for day-to-day tasks on a TP-Link Archer GX90 router"
+requires-python = ">=3.9"
+dependencies = [
+    "requests>=2",
+    "pycryptodome",
+]
+
+[project.scripts]
+routertasks = "routertasks.cli:main"
+
+[tool.setuptools]
+packages = ["routertasks"]
