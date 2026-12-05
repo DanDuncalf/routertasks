@@ -74,7 +74,8 @@ use the network.
     substring (the substring match must be unambiguous)
 
 The target is resolved against the router's current online-client list.
-If the device is already blacklisted, the command says so and exits 0.
+A MAC address can be blocked even when the device is offline. If the
+device is already blacklisted, the command says so and exits 0.
 
 examples:
   routertasks dd 192.168.0.104
@@ -308,17 +309,21 @@ def _cmd_clients(session: Gx90Session, args) -> int:
 def _cmd_dd(session: Gx90Session, args) -> int:
     clients = _fetch_clients(session)
     matches, _kind = _resolve_target(args.target, clients, allow_ip=True)
-    if not matches:
-        raise UsageError(
-            f"no online client matches '{args.target}'. Online clients:\n"
-            + _format_clients(clients))
-    if len(matches) > 1:
-        raise UsageError(
-            f"'{args.target}' is ambiguous; it matches:\n"
-            + _format_clients(matches))
-    target = matches[0]
-    mac = target.mac
-    name = target.name or mac
+    if matches:
+        if len(matches) > 1:
+            raise UsageError(
+                f"'{args.target}' is ambiguous; it matches:\n"
+                + _format_clients(matches))
+        target = matches[0]
+        mac = target.mac
+        name = target.name or mac
+    else:
+        mac = _normalize_mac(args.target)
+        if not mac:
+            raise UsageError(
+                f"no online client matches '{args.target}'. Online clients:\n"
+                + _format_clients(clients))
+        name = mac
 
     if any(_entry_mac(e) == mac for e in _blacklist_entries(session)):
         print(f"'{name}' ({mac}) is already blocked.")

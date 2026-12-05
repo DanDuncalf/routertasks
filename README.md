@@ -67,18 +67,17 @@ routertasks reboot                  # asks for confirmation
 ## Scheduling
 
 The commands are well suited to cron / Windows Task Scheduler. For example,
-a task that blocks a device every night at 9:15 PM and unblocks it at
-9:45 PM only needs:
+a task that blocks a device every night at 9:15 PM (9:45 PM on Friday
+and Saturday) and unblocks it at midnight only needs:
 
 ```
 python -m routertasks dd <device>
 python -m routertasks enable <device>
 ```
 
-(An example of this pattern lives outside this repo as a personal
-Windows Task Scheduler pair: a small script that finds the device whose
-name contains two search strings, blocks it, stores its MAC, and unblocks
-it again 30 minutes later.)
+(On this machine that is two Windows Task Scheduler entries: `python -m routertasks dd <mac>` at 9:15 PM Sun-Thu and 9:45 PM
+Fri-Sat, and `python -m routertasks enable <mac>` at midnight — no
+wrapper script or saved-state file needed.)
 
 ## How it works
 
